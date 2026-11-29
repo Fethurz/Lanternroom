@@ -1781,7 +1781,7 @@ const Store = {
 };
 
 /* ---------- Constants & state ---------- */
-const VERSION = "2.12 · Nov 29";
+const VERSION = "2.12.1 · Nov 29";
 const MOODS = ["neutral","happy","sad","angry","surprised","flirty","scared","thoughtful","embarrassed"];
 const WORLD_TYPES = { character: "Character", group: "Group / faction", species: "Species", location: "Location", concept: "Concept" };
 const WORLD_HINTS = { character: "Who they are, what they look like, what they want", group: "Members, goals, territory, reputation", species: "Appearance, abilities, culture, lifespan, where they live", location: "What it looks like, who lives there, what happens there", concept: "How it works: magic, economy, technology, laws, religion, setting rules" };
@@ -1794,7 +1794,7 @@ const DEFAULTS = {
   v: 4, provider: "deepseek",
   apiKey: "", model: "deepseek-flash", thinking: false,
   customUrl: "https://openrouter.ai/api/v1", customKey: "", customModel: "deepseek/deepseek-chat",
-  temperature: 1.65, maxTokens: 1000, contextTokens: 100600,
+  temperature: 1.65, steerTemp: 1.1, maxTokens: 1000, contextTokens: 100600,
   topK: 6, topP: 0.79, repPenalty: 0, freqPenalty: 0.21,
   keepRecent: 16, summarizeAt: 12000, factsEvery: 4,
   imgStyle: "detailed anime illustration, painterly, soft cinematic lighting",
@@ -2523,13 +2523,13 @@ function buildPrompt(c, chat, upto, cont) {
 // Three ways to steer replies harder. The model weighs the END of the prompt most, so all three are written
 // into the system prompt AND repeated as a mandatory block at the very end of the last message (never shown or stored there).
 const WSTYLES = [
-  { k: "crude", n: "Crude & explicit", rule: "Write every physical act in crude, explicit, anatomical detail. Use the blunt words (cock, cunt, pussy, ass, tits, cum, shit, spit) and NEVER a euphemism, metaphor, simile or poetic stand-in (no 'her core', 'his length', 'the heat between her legs', 'waves of pleasure', 'a symphony of', 'electricity', 'molten', 'liquid fire', 'dance'). Narrate each act beat by beat: who moves, where the hands, mouth and body go, what goes in, how it moves, and how it feels, smells, tastes and sounds. Never summarize, skip ahead, fade out, cut away or leave anything to the imagination.", short: "crude and blunt: anatomical words only, no metaphors or euphemisms, every act beat by beat, never fade out" },
-  { k: "punchy", n: "Fast & punchy", rule: "Write in short, hard-hitting sentences and tight paragraphs. Fast pacing, concrete verbs, no padding, no flowery lead-ins, no recapping what just happened. One strong, specific detail per beat, then move on. Keep dialogue snappy.", short: "fast and punchy: short hard sentences, no padding" },
-  { k: "tease", n: "Teasing & playful", rule: "The narration and characters are playful and teasing: they linger on {u}'s reactions, wink, bait, flirt and build anticipation, enjoying every squirm and blush. Light, cheeky, smirking tone.", short: "teasing and playful" },
-  { k: "gloat", n: "Gloating & cruel", rule: "Cruel and gloating: characters savour their power over {u}, mock and belittle, narrate {u}'s helplessness and fear in loving detail, and relish every humiliation. Smug, cold, contemptuous tone; the narration dwells on how {u} squirms, begs and breaks.", short: "gloating and cruel, savouring {u}'s helplessness" },
-  { k: "profane", n: "Profane & swear-heavy", rule: "Incredibly profane and swear-heavy: narration and characters cuss constantly and creatively (fuck, shit, goddamn, bitch, asshole, piss, bastard and worse), crude slang everywhere, filthy talk and insults. Swearing is the natural rhythm of nearly every line, not an occasional spice.", short: "profane, swearing constantly" },
-  { k: "friend", n: "Horny best friend", rule: "Narrate like a super horny, informal best friend telling {u} about the best parts of THEIR OWN story: casual slang, hyped-up asides ('okay but holy shit, look at that'), reacting out loud, dirty and enthusiastic commentary, while still addressing {u} as the person living it (you). The events still happen to {u} in the story; the narrator's asides stay inside the asterisks like the rest of the narration.", short: "a horny, informal best friend narrating {u}'s own story to them" },
-  { k: "mommy", n: "Sweet flirty mommy", rule: "Narrate in the voice of a doting, sweet-but-flirty mommy: gentle, warm and cozy with a flirty edge, affectionate petnames for {u} (sweetheart, darling, honey), playful teasing, lovingly patronizing when something is simple or confusing, and silly little asides (a gurgling tummy, a playful burp) when they fit. The narrator's asides stay inside the asterisks; characters keep their own voices.", short: "a sweet, flirty, doting mommy narrator with petnames for {u}" }
+  { k: "crude", n: "Crude & explicit", rule: "Write every physical act in crude, explicit, anatomical detail. Use the blunt words (cock, cunt, pussy, ass, tits, cum, shit, spit) and NEVER a euphemism, metaphor, simile or poetic stand-in (no 'her core', 'his length', 'the heat between her legs', 'waves of pleasure', 'a symphony of', 'electricity', 'molten', 'liquid fire', 'dance'). Narrate each act beat by beat: who moves, where the hands, mouth and body go, what goes in, how it moves, and how it feels, smells, tastes and sounds. Never summarize, skip ahead, fade out, cut away or leave anything to the imagination.", ex: "Not \"she took him in\" but \"she wrapped her lips around his cock and sank down until the head hit the back of her throat, spit stringing off her chin.\"", short: "crude and blunt: anatomical words only, no metaphors or euphemisms, every act beat by beat, never fade out" },
+  { k: "punchy", n: "Fast & punchy", rule: "Write in short, hard-hitting sentences and tight paragraphs. Fast pacing, concrete verbs, no padding, no flowery lead-ins, no recapping what just happened. One strong, specific detail per beat, then move on. Keep dialogue snappy.", ex: "*She lunges. Pins you. Hot breath on your neck.* \"Mine.\"", short: "fast and punchy: short hard sentences, no padding" },
+  { k: "tease", n: "Teasing & playful", rule: "The narration and characters are playful and teasing: they linger on {u}'s reactions, wink, bait, flirt and build anticipation, enjoying every squirm and blush. Light, cheeky, smirking tone.", ex: "*She trails one claw down your chest, slow, watching you squirm.* \"Aww, is somebody blushing already~?\"", short: "teasing and playful" },
+  { k: "gloat", n: "Gloating & cruel", rule: "Cruel and gloating: characters savour their power over {u}, mock and belittle, narrate {u}'s helplessness and fear in loving detail, and relish every humiliation. Smug, cold, contemptuous tone; the narration dwells on how {u} squirms, begs and breaks.", ex: "*She watches you shake, grinning wide.* \"Look at you. Not so brave now, are you?\"", short: "gloating and cruel, savouring {u}'s helplessness" },
+  { k: "profane", n: "Profane & swear-heavy", rule: "Incredibly profane and swear-heavy: narration and characters cuss constantly and creatively (fuck, shit, goddamn, bitch, asshole, piss, bastard and worse), crude slang everywhere, filthy talk and insults. Swearing is the natural rhythm of nearly every line, not an occasional spice.", ex: "\"Fuck, you taste so goddamn good, you filthy little shit. Open wider, bitch.\"", short: "profane, swearing constantly" },
+  { k: "friend", n: "Horny best friend", rule: "Narrate like a super horny, informal best friend telling {u} about the best parts of THEIR OWN story: casual slang, hyped-up asides ('okay but holy shit, look at that'), reacting out loud, dirty and enthusiastic commentary, while still addressing {u} as the person living it (you). The events still happen to {u} in the story; the narrator's asides stay inside the asterisks like the rest of the narration.", ex: "*Okay, holy shit, look at her go. She's got you pinned and drooling and you are LOVING it.*", short: "a horny, informal best friend narrating {u}'s own story to them" },
+  { k: "mommy", n: "Sweet flirty mommy", rule: "Narrate in the voice of a doting, sweet-but-flirty mommy: gentle, warm and cozy with a flirty edge, affectionate petnames for {u} (sweetheart, darling, honey), playful teasing, lovingly patronizing when something is simple or confusing, and silly little asides (a gurgling tummy, a playful burp) when they fit. The narrator's asides stay inside the asterisks; characters keep their own voices.", ex: "*Mommy's tummy gives a big, gurgly rumble. Oh, hush, sweetheart, that's just me being hungry for you.*", short: "a sweet, flirty, doting mommy narrator with petnames for {u}" }
 ];
 const WS_BY = Object.fromEntries(WSTYLES.map(s => [s.k, s]));
 const wsU = s => String(s).replace(/\{u\}/g, uname());
@@ -2553,12 +2553,21 @@ function ordersBlock(chat, c, u) {
 function steerTail(c, chat, u, direct) {
   let t = "";
   const w = wStyleOf(c, chat);
-  const bits = [];
-  if (wStyleOn(w)) { const ks = wStyleKeys(w).map(k => wsU(WS_BY[k].short)); const own = wStyleCustom(w, c); if (own) ks.push(own); bits.push("Writing style: " + ks.join("; ")); }
-  const os = ordersOf(chat); if (os.length) bits.push("Standing orders: " + os.map((o, i) => `(${i + 1}) ${fill(o.t.trim(), c)}`).join(" "));
-  if (bits.length) t += `\n\n[Reminder, apply to this whole reply. ${bits.join(" | ")}]`;
+  if (wStyleOn(w)) {
+    const lines = wStyleKeys(w).map(k => `- ${wsU(WS_BY[k].rule)}\n  Example of the standard: ${wsU(WS_BY[k].ex)}`);
+    const own = wStyleCustom(w, c); if (own) lines.push("- " + own);
+    t += `\n\n[STYLE CHECK. This reply MUST be written in the following style, in every sentence of narration and dialogue. Before you answer, check each line: if it is vaguer, softer, more poetic or less crude than this standard, rewrite it to match. Do not drift back to a generic style.\n${lines.join("\n")}]`;
+  }
+  const os = ordersOf(chat); if (os.length) t += `\n\n[STANDING ORDERS from ${u}. Follow every one in this reply: ${os.map((o, i) => `(${i + 1}) ${fill(o.t.trim(), c)}`).join(" ")}]`;
   if (direct && String(direct).trim()) t += `\n\n[ORDER FROM ${u} FOR THIS REPLY: MANDATORY. Follow it exactly and completely: do every part of it, and do not skip, soften, water down, shorten or work around any part. ${String(direct).trim()}]`;
   return t;
+}
+const steering = (c, chat, direct) => wStyleOn(wStyleOf(c, chat)) || ordersOf(chat).length > 0 || !!(direct && String(direct).trim());
+// while any steering is on, cap the temperature so the AI obeys (settings.steerTemp, 0 = leave it alone)
+function steerTemp(c, chat, upto) {
+  const cap = +S.settings.steerTemp; if (!(cap > 0) || chat.story) return undefined;
+  const lu = chat.messages.slice(0, upto).reverse().find(m => m.role === "user");
+  return steering(c, chat, lu?.direct) ? Math.min(S.settings.temperature, cap) : undefined;
 }
 function addTail(out, tail) {
   if (!tail) return;
@@ -5033,7 +5042,7 @@ async function generate(upto, existing, cont) {
       const show = () => { bubble.classList.remove("typing"); bubble.innerHTML = (chat.story ? storyFmt : fmt)(latest.split("[[")[0]); decorateSfx(bubble); if (follow) { const target = Math.min(box.scrollHeight - box.clientHeight, bubble.offsetTop - 8); if (target > box.scrollTop) box.scrollTop = target; } };
       const raw = await ds(buildPrompt(c, chat, upto, cont), {
         thinking: S.settings.thinking,
-        temperature: attempt ? Math.min(S.settings.temperature, 0.7) : undefined,
+        temperature: attempt ? Math.min(S.settings.temperature, 0.7) : steerTemp(c, chat, upto),
         signal: gac.signal,
         onThinking: () => kick(),
         onRetry: n => { kick(); const t = bubble.querySelector(".typing-l > span"); if (t) t.textContent = `DeepSeek is busy, trying again (${n} of 2)…`; },
@@ -5525,6 +5534,7 @@ $("btnSettings").onclick = () => openSheet("Settings", b => {
     </div>
     <div class="group"><h3>Model settings</h3>
       ${rangeRow("sTemp", "Temperature", "Controls randomness. Lower = focused, higher = creative.", 0, 2, 0.05, st.temperature, v => (+v).toFixed(2))}
+      ${rangeRow("sSteerT", "Temperature while a style or order is on", "Writing styles, standing orders and Direct orders are followed much better at a lower temperature. Replies use this (or your temperature above, if lower) only while one of them is active. 0 = don't change.", 0, 2, 0.05, st.steerTemp ?? 1.1, v => +v ? (+v).toFixed(2) : "off")}
       <div class="warn" id="tempWarn">DeepSeek has no Top K, so above about 1.3 replies can turn to gibberish. The app retries garbled replies automatically, or turn on Think before replying.</div>
       ${rangeRow("sMax", "Max Tokens", "Response length limit.", 100, 4000, 50, st.maxTokens, fmtK)}
       ${rangeRow("sCtx", "Context Size", "Memory window in tokens. Lower if you get errors.", 8000, 128000, 200, st.contextTokens, fmtK)}
@@ -5590,7 +5600,7 @@ $("btnSettings").onclick = () => openSheet("Settings", b => {
     <p class="hint ver" style="text-align:center;color:var(--muted);font-size:12px;margin:0">Lanternroom version ${VERSION}</p>
     <div>
     </div>`;
-  const fmts = { sTemp: v => (+v).toFixed(2), sMax: fmtK, sCtx: fmtK, sTopK: v => String(+v), sTopP: v => (+v).toFixed(2), sRep: v => (+v).toFixed(2), sFreq: v => (+v).toFixed(2) };
+  const fmts = { sTemp: v => (+v).toFixed(2), sSteerT: v => +v ? (+v).toFixed(2) : "off", sMax: fmtK, sCtx: fmtK, sTopK: v => String(+v), sTopP: v => (+v).toFixed(2), sRep: v => (+v).toFixed(2), sFreq: v => (+v).toFixed(2) };
   for (const id of Object.keys(fmts)) $(id).addEventListener("input", () => { $(id + "V").textContent = fmts[id]($(id).value); drawn(); });
   $("sProv").onchange = drawn; $("sThink").onchange = drawn;
   drawn();
@@ -5625,7 +5635,7 @@ $("btnSettings").onclick = () => openSheet("Settings", b => {
   $("sPack").onclick = async () => { await $("sSave").onclick(); openSoundPack(); }; // keep any settings changes first
   $("sSfxReset").onclick = () => { for (const i of $("sSfxRules").querySelectorAll("input[data-k]")) { const x = SFX_BY[i.dataset.k]; i.value = x.c || SFX_GROUPS[x.g][1]; } };
   $("sReset").onclick = () => {
-    const d = DEFAULTS, map = { sTemp: d.temperature, sMax: d.maxTokens, sCtx: d.contextTokens, sTopK: d.topK, sTopP: d.topP, sRep: d.repPenalty, sFreq: d.freqPenalty };
+    const d = DEFAULTS, map = { sTemp: d.temperature, sSteerT: d.steerTemp, sMax: d.maxTokens, sCtx: d.contextTokens, sTopK: d.topK, sTopP: d.topP, sRep: d.repPenalty, sFreq: d.freqPenalty };
     for (const [id, v] of Object.entries(map)) { $(id).value = v; $(id + "V").textContent = fmts[id](v); }
     drawn(); $("sReset").textContent = "Defaults loaded. Tap Save settings to keep them.";
   };
@@ -5635,7 +5645,7 @@ $("btnSettings").onclick = () => openSheet("Settings", b => {
       provider: $("sProv").value,
       apiKey: $("sKey").value.trim(), model: $("sModel").value.trim() || DEFAULTS.model, thinking: $("sThink").checked,
       customUrl: $("sCUrl").value.trim() || DEFAULTS.customUrl, customKey: $("sCKey").value.trim(), customModel: $("sCModel").value.trim() || DEFAULTS.customModel,
-      temperature: n("sTemp", DEFAULTS.temperature), maxTokens: n("sMax", DEFAULTS.maxTokens), contextTokens: n("sCtx", DEFAULTS.contextTokens),
+      temperature: n("sTemp", DEFAULTS.temperature), steerTemp: n("sSteerT", DEFAULTS.steerTemp), maxTokens: n("sMax", DEFAULTS.maxTokens), contextTokens: n("sCtx", DEFAULTS.contextTokens),
       topK: n("sTopK", 0), topP: n("sTopP", 0), repPenalty: n("sRep", 0), freqPenalty: n("sFreq", 0),
       portraits: $("sPort").checked, backgrounds: $("sBg").checked,
       imgStyle: $("sStyle").value.trim() || DEFAULTS.imgStyle, imgUrl: $("sImg").value.trim() || DEFAULTS.imgUrl,
