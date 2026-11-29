@@ -927,7 +927,10 @@ img.px-av{border-radius:50%}
 .cur-col{align-items:center;gap:8px;margin-top:6px;font-size:13px}.cur-col label{display:flex;align-items:center;gap:8px}.cur-col input[type=color]{width:44px;height:34px;padding:0;border:1px solid var(--line);border-radius:8px;background:none}
 .cur-set{display:flex;align-items:center;gap:4px;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;font:inherit;font-size:12px;text-align:left;cursor:pointer}.cur-set svg{width:20px;height:20px;flex:none}.cur-set.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--bg))}
 .pg-one{padding:10px 12px;border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;gap:6px}.pg-one p{margin:0}.pg-one .p-dot{margin-left:8px}
-#rubNow[hidden]{display:none}
+#rubNow[hidden],#directNow[hidden]{display:none}
+#directNow{position:relative;z-index:1;display:flex;align-items:center;gap:8px;padding:8px 12px 0;font-size:13px}#directNow .hint{flex:1;min-width:0;color:var(--muted);white-space:nowrap}#directNow .rub-tell{font:inherit;font-size:12.5px;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:999px;padding:5px 11px;min-height:30px;cursor:pointer}
+.wrapchips .chip{flex:0 1 auto;min-width:0;max-width:100%;white-space:normal;text-align:left;height:auto;line-height:1.3;padding:8px 12px}
+.ws-own{font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2,transparent);color:var(--fg)}#dirT{font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--fg)}
 #gameNow{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px 0;font-size:13px}
 #gameNow[hidden]{display:none}
 /* v1.98: pop-ups stay one slim row, and on phones they tuck away while you type */
@@ -935,7 +938,7 @@ img.px-av{border-radius:50%}
 #gameNow,#rubNow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap}#gameNow::-webkit-scrollbar,#rubNow::-webkit-scrollbar{display:none}
 #gameNow>*,#rubNow>*{flex:0 0 auto}
 .hdrag{cursor:grabbing!important;user-select:none;scroll-behavior:auto!important;scroll-snap-type:none!important}.hdrag *{cursor:grabbing!important}
-@media (pointer:coarse){#chat.typing-now #gameNow,#chat.typing-now #rubNow,#chat.typing-now #rollNow,#chat.typing-now #choiceBar{display:none!important}}
+@media (pointer:coarse){#chat.typing-now #gameNow,#chat.typing-now #rubNow,#chat.typing-now #directNow,#chat.typing-now #rollNow,#chat.typing-now #choiceBar{display:none!important}}
 .game-offer{font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:6px;color:var(--fg);background:color-mix(in srgb,var(--accent) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:999px;padding:5px 12px;min-height:34px;cursor:pointer}
 .game-offer svg,.game-res svg{width:18px;height:18px;flex:none;color:var(--accent)}
 .game-res{display:inline-flex;align-items:center;gap:6px;flex:1 1 100%;color:var(--fg)}
@@ -1477,6 +1480,7 @@ html.sb-sticker.sb-sticker #msgs .msg:not(.img) em.act,.shop-sb.sb-sticker .msg 
     <div id="attach" hidden><img id="attachImg" alt="Image to send"><span class="hint" style="flex:1;color:var(--muted);font-size:13px">Image attached. Add a message or just send.</span><button type="button" class="icon" id="attachX" aria-label="Remove image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div id="rollNow" hidden></div>
     <div id="rubNow" hidden></div>
+    <div id="directNow" hidden></div>
     <div id="gameNow" hidden></div>
     <div id="asBar" hidden></div>
     <div id="choiceBar" hidden></div>
@@ -1486,6 +1490,7 @@ html.sb-sticker.sb-sticker #msgs .msg:not(.img) em.act,.shop-sb.sb-sticker .msg 
       <input type="file" id="imgPick" accept="image/*" hidden>
       <button type="button" class="icon" id="btnIllustrate" aria-label="Illustrate this moment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></button>
       <button type="button" class="icon" id="btnDice" hidden aria-label="Roll a d20 for your next action" title="Roll the die"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2.5l8.5 4.9v9.2L12 21.5l-8.5-4.9V7.4z"/><path d="M3.5 7.4L12 10l8.5-2.6M12 10v11.5"/><path d="M12 2.5L7.5 9M12 2.5L16.5 9"/></svg></button>
+      <button type="button" class="icon" id="btnDirect" aria-label="Direct the next reply: give the AI a mandatory order" title="Direct the next reply"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16v11H12l-4.5 4v-4H4z"/><path d="M12 8v3.2M12 13.2v.1"/></svg></button>
       <button type="button" class="icon" id="btnRub" hidden aria-label="Rub (hold and swirl)" title="Hold and swirl to rub"></button>
       <textarea id="input" rows="1" placeholder="Write your reply…"></textarea>
       <button type="button" class="icon" id="btnMin" aria-label="Minimize the message box" title="Minimize"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -1776,7 +1781,7 @@ const Store = {
 };
 
 /* ---------- Constants & state ---------- */
-const VERSION = "2.11 · Nov 8";
+const VERSION = "2.12 · Nov 29";
 const MOODS = ["neutral","happy","sad","angry","surprised","flirty","scared","thoughtful","embarrassed"];
 const WORLD_TYPES = { character: "Character", group: "Group / faction", species: "Species", location: "Location", concept: "Concept" };
 const WORLD_HINTS = { character: "Who they are, what they look like, what they want", group: "Members, goals, territory, reputation", species: "Appearance, abilities, culture, lifespan, where they live", location: "What it looks like, who lives there, what happens there", concept: "How it works: magic, economy, technology, laws, religion, setting rules" };
@@ -2448,6 +2453,7 @@ function buildPrompt(c, chat, upto, cont) {
   if (lore.length) sys += `\n\n# World notes\n` + lore.map(l => fill(l.text, c)).join("\n");
   if (c.instructions) sys += `\n\n# Special instructions for this story\n${fill(c.instructions, c)}`;
   if ((st.globalInstr || "").trim()) sys += `\n\n# The user's instructions for every chat (always follow)\n${fill(st.globalInstr, c)}`;
+  sys += styleBlock(c, chat) + ordersBlock(chat, c, u); // v2.12: the bot's writing style and this chat's standing orders
   sys += `\n\n# Text colors\nThe app shows [color=NAME or #hex]text[/color] as colored text. Use it whenever instructions ask for colored text.` + "";
   sys += onoPrompt(c, chat, upto);
   sys += gaugePrompt(c, chat);
@@ -2507,10 +2513,160 @@ function buildPrompt(c, chat, upto, cont) {
   if (!out.length || out[0].role !== "user") out.unshift({ role: "user", content: "(The scene begins.)" });
   const remind = `\n\n[Reminder: write every sound effect as a fresh onomatopoeia in a sound tag with a key from the sound list, like [sfx=burp]***${ONO.make("shortBelch")}***[/sfx]; sounds not on the list are described in plain words.]` + burpAsk(out);
   if (remind && !cont) { const last = out[out.length - 1]; if (last.role === "user" && typeof last.content === "string") last.content += remind; else if (last.role === "user" && Array.isArray(last.content)) last.content[0].text += remind; }
+  { const lastU = chat.messages.slice(0, upto).reverse().find(m => m.role === "user"); if (!cont) addTail(out, steerTail(c, chat, u, lastU?.direct)); } // v2.12: style, standing orders and this reply's order go last
   for (const o of out) delete o.turn;
-  if (cont) out.push({ role: "user", content: `[Continue the scene from where it left off, without waiting for ${u}. Write the next message as you think the story should go: advance the moment, have characters act or speak, but never write ${u}'s words or actions. Do not repeat earlier text.]` + remind });
+  if (cont) out.push({ role: "user", content: `[Continue the scene from where it left off, without waiting for ${u}. Write the next message as you think the story should go: advance the moment, have characters act or speak, but never write ${u}'s words or actions. Do not repeat earlier text.]` + remind + steerTail(c, chat, u, "") });
   return [{ role: "system", content: sys }, ...out];
 }
+
+/* ---------- Writing styles, standing orders and the Direct box (v2.12) ---------- */
+// Three ways to steer replies harder. The model weighs the END of the prompt most, so all three are written
+// into the system prompt AND repeated as a mandatory block at the very end of the last message (never shown or stored there).
+const WSTYLES = [
+  { k: "crude", n: "Crude & explicit", rule: "Write every physical act in crude, explicit, anatomical detail. Use the blunt words (cock, cunt, pussy, ass, tits, cum, shit, spit) and NEVER a euphemism, metaphor, simile or poetic stand-in (no 'her core', 'his length', 'the heat between her legs', 'waves of pleasure', 'a symphony of', 'electricity', 'molten', 'liquid fire', 'dance'). Narrate each act beat by beat: who moves, where the hands, mouth and body go, what goes in, how it moves, and how it feels, smells, tastes and sounds. Never summarize, skip ahead, fade out, cut away or leave anything to the imagination.", short: "crude and blunt: anatomical words only, no metaphors or euphemisms, every act beat by beat, never fade out" },
+  { k: "punchy", n: "Fast & punchy", rule: "Write in short, hard-hitting sentences and tight paragraphs. Fast pacing, concrete verbs, no padding, no flowery lead-ins, no recapping what just happened. One strong, specific detail per beat, then move on. Keep dialogue snappy.", short: "fast and punchy: short hard sentences, no padding" },
+  { k: "tease", n: "Teasing & playful", rule: "The narration and characters are playful and teasing: they linger on {u}'s reactions, wink, bait, flirt and build anticipation, enjoying every squirm and blush. Light, cheeky, smirking tone.", short: "teasing and playful" },
+  { k: "gloat", n: "Gloating & cruel", rule: "Cruel and gloating: characters savour their power over {u}, mock and belittle, narrate {u}'s helplessness and fear in loving detail, and relish every humiliation. Smug, cold, contemptuous tone; the narration dwells on how {u} squirms, begs and breaks.", short: "gloating and cruel, savouring {u}'s helplessness" },
+  { k: "profane", n: "Profane & swear-heavy", rule: "Incredibly profane and swear-heavy: narration and characters cuss constantly and creatively (fuck, shit, goddamn, bitch, asshole, piss, bastard and worse), crude slang everywhere, filthy talk and insults. Swearing is the natural rhythm of nearly every line, not an occasional spice.", short: "profane, swearing constantly" },
+  { k: "friend", n: "Horny best friend", rule: "Narrate like a super horny, informal best friend telling {u} about the best parts of THEIR OWN story: casual slang, hyped-up asides ('okay but holy shit, look at that'), reacting out loud, dirty and enthusiastic commentary, while still addressing {u} as the person living it (you). The events still happen to {u} in the story; the narrator's asides stay inside the asterisks like the rest of the narration.", short: "a horny, informal best friend narrating {u}'s own story to them" },
+  { k: "mommy", n: "Sweet flirty mommy", rule: "Narrate in the voice of a doting, sweet-but-flirty mommy: gentle, warm and cozy with a flirty edge, affectionate petnames for {u} (sweetheart, darling, honey), playful teasing, lovingly patronizing when something is simple or confusing, and silly little asides (a gurgling tummy, a playful burp) when they fit. The narrator's asides stay inside the asterisks; characters keep their own voices.", short: "a sweet, flirty, doting mommy narrator with petnames for {u}" }
+];
+const WS_BY = Object.fromEntries(WSTYLES.map(s => [s.k, s]));
+const wsU = s => String(s).replace(/\{u\}/g, uname());
+function wStyleOf(c, chat) { const o = chat?.wstyle; return o && o.on ? o : (c && !c.fromPersona ? c.wstyle : null) || null; }
+function wStyleKeys(w) { return (w?.styles || []).filter(k => WS_BY[k]); }
+function wStyleCustom(w, c) { return fill(String(w?.custom || "").trim(), c); }
+function wStyleOn(w) { return !!(wStyleKeys(w).length || String(w?.custom || "").trim()); }
+function wStyleName(w) { const ks = wStyleKeys(w).map(k => WS_BY[k].n); if (String(w?.custom || "").trim()) ks.push("your own rules"); return ks.join(" + "); }
+function styleBlock(c, chat) {
+  const w = wStyleOf(c, chat); if (!wStyleOn(w)) return "";
+  const lines = wStyleKeys(w).map(k => "- " + wsU(WS_BY[k].rule));
+  const own = wStyleCustom(w, c); if (own) lines.push("- " + own);
+  return `\n\n# Writing style (mandatory in EVERY message, for narration and dialogue; never drift back to a vaguer or softer way of writing)\n${lines.join("\n")}`;
+}
+function ordersOf(chat) { return (chat?.orders || []).filter(o => o && o.on !== false && String(o.t || "").trim()); }
+function ordersBlock(chat, c, u) {
+  const os = ordersOf(chat); if (!os.length) return "";
+  return `\n\n# Standing orders from ${u} (mandatory in EVERY message; never skip, soften, shorten or forget any of them)\n${os.map((o, i) => `${i + 1}. ${fill(o.t.trim(), c)}`).join("\n")}`;
+}
+// the block that goes at the very end of the last message: style reminder, standing orders and this reply's order
+function steerTail(c, chat, u, direct) {
+  let t = "";
+  const w = wStyleOf(c, chat);
+  const bits = [];
+  if (wStyleOn(w)) { const ks = wStyleKeys(w).map(k => wsU(WS_BY[k].short)); const own = wStyleCustom(w, c); if (own) ks.push(own); bits.push("Writing style: " + ks.join("; ")); }
+  const os = ordersOf(chat); if (os.length) bits.push("Standing orders: " + os.map((o, i) => `(${i + 1}) ${fill(o.t.trim(), c)}`).join(" "));
+  if (bits.length) t += `\n\n[Reminder, apply to this whole reply. ${bits.join(" | ")}]`;
+  if (direct && String(direct).trim()) t += `\n\n[ORDER FROM ${u} FOR THIS REPLY: MANDATORY. Follow it exactly and completely: do every part of it, and do not skip, soften, water down, shorten or work around any part. ${String(direct).trim()}]`;
+  return t;
+}
+function addTail(out, tail) {
+  if (!tail) return;
+  const last = out[out.length - 1]; if (!last || last.role !== "user") return;
+  if (typeof last.content === "string") last.content += tail; else if (Array.isArray(last.content) && last.content[0]) last.content[0].text += tail;
+}
+
+// --- the picker used by the bot editor and the per-chat window: tick styles, add your own rules
+function wstylePicker(box, w, onChange) {
+  w.styles = wStyleKeys(w);
+  const draw = () => {
+    box.innerHTML = `<div class="row" style="gap:6px;flex-wrap:wrap">${WSTYLES.map(s => `<button type="button" class="chip ${w.styles.includes(s.k) ? "on" : ""}" data-ws="${s.k}" aria-pressed="${w.styles.includes(s.k)}" title="${esc(wsU(s.rule))}">${esc(s.n)}</button>`).join("")}</div>
+      <div class="hint" style="color:var(--muted);font-size:12.5px;margin-top:6px">${w.styles.length ? w.styles.map(k => esc(wsU(WS_BY[k].short))).join(" · ") : "Pick one or more. Tap a chip to see its full rule by holding it."}</div>
+      <textarea class="ws-own" rows="3" placeholder="Your own style rules (optional). One per line, e.g. Never use the word 'core'. Always describe smells." style="width:100%;margin-top:8px">${esc(w.custom || "")}</textarea>`;
+    box.querySelectorAll("[data-ws]").forEach(b => b.onclick = () => { const k = b.dataset.ws; w.styles = w.styles.includes(k) ? w.styles.filter(x => x !== k) : [...w.styles, k]; draw(); onChange && onChange(); });
+    box.querySelector(".ws-own").addEventListener("input", e => { w.custom = e.target.value; onChange && onChange(); });
+  };
+  draw();
+}
+function wstyleEditor(work) { // "Writing style" group in the bot editor
+  const box = $("cWStyle"); if (!box) return;
+  work.wstyle = work.wstyle && typeof work.wstyle === "object" ? work.wstyle : { styles: [], custom: "" };
+  wstylePicker(box, work.wstyle, () => box.dispatchEvent(new Event("change", { bubbles: true })));
+}
+let WS_T = 0;
+function openWStyle() { // ⋯ Options: this chat only
+  openSheet("Writing style", b => {
+    const c = char(), chat = S.chat, botW = c.wstyle;
+    const draw = () => {
+      const ov = chat.wstyle?.on;
+      b.innerHTML = `<p class="note" style="margin-top:0">The style is told to the AI as a mandatory rule and repeated at the end of every message, so it sticks.</p>
+        <p class="hint" style="color:var(--muted)">${esc(c.name)}'s own style: <b>${wStyleOn(botW) ? esc(wStyleName(botW)) : "none"}</b></p>
+        <label class="check"><input type="checkbox" id="wsOv" ${ov ? "checked" : ""}> Use a different style in this chat only</label>
+        <div id="wsBox" ${ov ? "" : "hidden"} style="margin-top:8px"></div>`;
+      $("wsOv").onchange = async e => {
+        if (e.target.checked) chat.wstyle = { on: true, styles: [...wStyleKeys(botW)], custom: botW?.custom || "" }; else if (chat.wstyle) chat.wstyle.on = false;
+        await saveChat(); draw();
+      };
+      if (ov) wstylePicker($("wsBox"), chat.wstyle, () => { clearTimeout(WS_T); WS_T = setTimeout(() => saveChat(), 400); });
+    };
+    draw();
+  });
+}
+
+// --- standing orders: pinned rules for this chat, repeated every turn
+const ORDER_IDEAS = ["Always be explicit and crude: name every body part and act directly, never a metaphor or euphemism.", "Never skip ahead, summarize or fade out: write every moment as it happens.", "Never end a reply with a question or a cliffhanger aimed at {{user}}.", "Never write {{user}}'s words, thoughts or actions.", "Write long, detailed replies (at least four paragraphs).", "Include sensory detail every time: smell, sound, taste, texture."];
+function openOrders() {
+  openSheet("Standing orders", b => {
+    const chat = S.chat; chat.orders = Array.isArray(chat.orders) ? chat.orders : [];
+    let t = 0; const later = () => { clearTimeout(t); t = setTimeout(() => saveChat(), 400); };
+    const draw = () => {
+      b.innerHTML = `<p class="note" style="margin-top:0">Rules for this chat only. They go in the AI's instructions and are repeated at the very end of every message, so they can't be forgotten. Untick one to pause it.</p>
+        <div id="orList" class="stack">${chat.orders.map((o, i) => `<div class="row" style="gap:6px;align-items:flex-start" data-i="${i}"><input type="checkbox" data-on ${o.on !== false ? "checked" : ""} aria-label="Order ${i + 1} on" style="margin-top:12px"><textarea data-t rows="2" style="flex:1;min-width:0">${esc(o.t || "")}</textarea><button type="button" class="btn small" data-rm aria-label="Remove this order">✕</button></div>`).join("") || `<p class="hint" style="color:var(--muted)">No orders yet.</p>`}</div>
+        <button type="button" class="btn" id="orAdd">＋ Add an order</button>
+        <div class="lbl" style="margin-top:12px">Ideas (tap to add)</div>
+        <div class="row wrapchips" style="gap:6px;flex-wrap:wrap">${ORDER_IDEAS.map((x, i) => `<button type="button" class="chip" data-idea="${i}">${esc(x.replace(/\{\{user\}\}/g, uname()))}</button>`).join("")}</div>`;
+      $("orAdd").onclick = () => { chat.orders.push({ id: uid(), t: "", on: true }); draw(); const ts = b.querySelectorAll("[data-t]"); ts[ts.length - 1]?.focus(); };
+      b.querySelectorAll("[data-idea]").forEach(x => x.onclick = () => { chat.orders.push({ id: uid(), t: ORDER_IDEAS[+x.dataset.idea], on: true }); saveChat(); draw(); });
+      b.querySelectorAll("[data-i]").forEach(r => {
+        const o = chat.orders[+r.dataset.i];
+        r.querySelector("[data-on]").onchange = e => { o.on = e.target.checked; later(); };
+        r.querySelector("[data-t]").addEventListener("input", e => { o.t = e.target.value; later(); });
+        r.querySelector("[data-rm]").onclick = () => { chat.orders.splice(+r.dataset.i, 1); saveChat(); draw(); };
+      });
+    };
+    draw();
+  });
+}
+
+// --- the Direct box: one mandatory order for the next reply
+const DIRECT_IDEAS = ["Be much more explicit and crude. No metaphors, no euphemisms, no vague lines.", "Do exactly what I asked, completely. Don't skip or soften any part.", "Slow down and write every moment beat by beat.", "Write a longer, more detailed reply.", "No questions or cliffhangers at the end.", "Don't write my words, thoughts or actions."];
+function drawDirect() {
+  const box = $("directNow"); if (!box) return;
+  const d = S.chat?.pendingDirect; box.hidden = !d;
+  if (!d) { box.innerHTML = ""; return; }
+  box.innerHTML = `<span aria-hidden="true">📣</span><span class="hint" style="overflow:hidden;text-overflow:ellipsis">Order for the next reply: ${esc(d)}</span><button type="button" class="rub-tell" id="dirEdit">Edit</button><button type="button" class="rub-tell" id="dirX" aria-label="Remove the order">✕</button>`;
+  $("dirEdit").onclick = () => openDirect();
+  $("dirX").onclick = async () => { S.chat.pendingDirect = null; await saveChat(); drawDirect(); };
+}
+// opt.onSave(text) replaces the default (queue it for the next message); opt.title / opt.hint change the wording
+function openDirect(opt = {}) {
+  openSheet(opt.title || "Direct the next reply", b => {
+    const cur = opt.onSave ? "" : (S.chat.pendingDirect || "");
+    b.innerHTML = `<p class="note" style="margin-top:0">${esc(opt.hint || "This is added as a mandatory order at the very end of the AI's instructions for the reply to your next message. It isn't shown in the chat.")}</p>
+      <textarea id="dirT" rows="4" placeholder="e.g. Be much more explicit. Describe it beat by beat and name every part crudely, no metaphors." style="width:100%">${esc(cur)}</textarea>
+      <div class="row wrapchips" style="gap:6px;flex-wrap:wrap;margin-top:8px">${DIRECT_IDEAS.map((x, i) => `<button type="button" class="chip" data-di="${i}">${esc(x)}</button>`).join("")}</div>
+      <label class="check" style="margin-top:10px"><input type="checkbox" id="dirKeep"> Also keep this as a standing order for the whole chat</label>
+      <div class="row" style="gap:8px;margin-top:10px"><button type="button" class="btn primary" id="dirGo">${esc(opt.go || "Save order")}</button>${cur ? `<button type="button" class="btn" id="dirNo">Remove it</button>` : ""}</div>`;
+    const ta = $("dirT");
+    b.querySelectorAll("[data-di]").forEach(x => x.onclick = () => { const s = DIRECT_IDEAS[+x.dataset.di]; ta.value = ta.value.trim() ? ta.value.trim() + " " + s : s; ta.focus(); });
+    $("dirGo").onclick = async () => {
+      const v = ta.value.trim(); if (!v) { toast("Write the order first"); return; }
+      if ($("dirKeep").checked) { S.chat.orders = Array.isArray(S.chat.orders) ? S.chat.orders : []; S.chat.orders.push({ id: uid(), t: v, on: true }); }
+      closeSheet();
+      if (opt.onSave) await opt.onSave(v); else { S.chat.pendingDirect = v; await saveChat(); drawDirect(); toast("Order ready for your next message"); }
+    };
+    if ($("dirNo")) $("dirNo").onclick = async () => { S.chat.pendingDirect = null; await saveChat(); closeSheet(); drawDirect(); };
+    setTimeout(() => ta.focus(), 50);
+  });
+}
+// a new version of the last reply, under an order
+function rerollWithOrder(i) {
+  const msgs = S.chat.messages; let j = i - 1; while (j >= 0 && msgs[j].role !== "user") j--;
+  if (j < 0) { toast("There's no message of yours to attach an order to"); return; }
+  openDirect({ title: "New version with an order", hint: "The AI writes this reply again, and this order is added at the very end of its instructions as mandatory.", go: "Write it again", onSave: async v => { msgs[j].direct = v; await saveChat(); S.openActs = null; reroll(i); } });
+}
+$("btnDirect").onclick = () => openDirect();
+$("btnDirect").addEventListener("pointerdown", e => { if ($("composer").classList.contains("open")) e.preventDefault(); });
 
 /* ---------- Data ---------- */
 const greetingsOf = c => [c.firstMessage, ...(c.altGreetings || [])].map(g => fill(g, c).trim()).filter(Boolean);
@@ -4564,7 +4720,7 @@ async function openChat(id, chatId) {
   $("chatName").textContent = c.name;
   S.seen = new Set(S.chat.messages.map(m => m.id));
   markRecent(id);
-  syncPlay();
+  syncPlay(); drawDirect();
   updateStage(); renderMsgs(); renderSpeakers(); setStatus(""); renderGauges(); renderPacer(); renderOwnBar();
   if (S.chat.creating) setTimeout(() => { if (S.chat?.creating && S.charId === id) crResume(); }, 0);
   else if (c.fromPersona && !S.chat.messages.length) setTimeout(() => { if (S.charId === id) pbOpening(); }, 0);
@@ -4694,7 +4850,7 @@ function renderMsgs(keepScroll) {
       if (m.role === "image") btns.push(["redraw", "Redraw"]);
       const after = msgs.length - 1 - i;
       btns.push(["del", S.confirmDel === m.id ? (after ? `Tap again: delete this and ${after} after it` : "Tap again to delete") : (after ? `Delete (and ${after} after)` : "Delete")]);
-      if (m.role === "assistant" && i === lastAsst) btns.push(["reroll", "New version"]);
+      if (m.role === "assistant" && i === lastAsst) btns.push(["reroll", "New version"], ["rerollo", "↻ New version with an order"]);
       if (m.role === "assistant" && voiceOn()) btns.push(["read", "🔊 Read aloud"]);
       if (m.role !== "image") btns.push(["branch", "⑂ Branch from here"]);
       if (m.role !== "image") btns.push(["spin", "✦ Make a bot from someone here"]);
@@ -4748,6 +4904,7 @@ $("msgs").addEventListener("click", async e => {
   if (act === "prev") { m.alt = Math.max(0, m.alt - 1); applyAlt(m); }
   else if (act === "next") { if (m.alt < m.alts.length - 1) { m.alt++; applyAlt(m); } else reroll(i); }
   else if (act === "reroll") reroll(i);
+  else if (act === "rerollo") rerollWithOrder(i);
   else if (act === "del") {
     // first tap asks, second tap deletes this message and every message after it
     if (S.confirmDel !== m.id) { S.confirmDel = m.id; renderMsgs(true); return; }
@@ -4807,6 +4964,7 @@ async function sendInner() {
   let groupAll = false;
   const pgm = S.chat?.pendingGame;
   let t = $("input").value.trim(); if (!t && !S.pendingImage && pgm) t = pgm.act || "*…*";
+  if (!t && !S.pendingImage && !pgm && S.chat?.pendingDirect) t = "*…*"; // an order with no message of its own
   if (t || S.pendingImage) {
     const m = { id: uid(), role: "user", content: t };
     if (S.pendingImage) m.image = S.pendingImage;
@@ -4815,6 +4973,7 @@ async function sendInner() {
     crAttach(m); // a story-style character creation: this message answers the current question
     { const gp = persona(); if (isGroupP(gp)) { const ms = groupMembersP(gp), mm = ms.find(x => x.id === S.chat.speakAs); if (mm) { m.speaker = mm.name; m.as = mm.id; } else groupAll = ms.length >= 2; } }
     if (pgm) { m.game = { kind: pgm.kind, short: pgm.short, text: pgm.text }; S.chat.pendingGame = null; drawGames(sceneNow()); } // the minigame's result, for the story
+    if (S.chat.pendingDirect) { m.direct = S.chat.pendingDirect; S.chat.pendingDirect = null; drawDirect(); } // v2.12: one mandatory order for this reply
     const rb = S.chat.pendingRub; if (rb) { if (rb.tell) m.rub = { part: rb.part, amt: rb.amt }; S.chat.pendingRub = null; drawRubChip(); } // a rub goes with this message only if the owner said so
     const pr = diceOn() && S.chat.pendingRoll;
     if (pr) {
@@ -5730,6 +5889,7 @@ function editChar(c, isNew, fromDraft) {
       </div>`}
       <div class="group"><h3>Dice</h3>${field("Rolls allowed per message", `<select id="cRollLim">${[[0, "Unlimited rerolls"], [1, "1 (no rerolls)"], [2, "2"], [3, "3"], [5, "5"]].map(([v, l]) => `<option value="${v}" ${(+work.rollLimit || 0) === v ? "selected" : ""}>${l}</option>`).join("")}</select>`, "How many times you can roll 🎲 before sending one message, so you can't keep rolling for the number you want. With a limit, a roll can't be thrown away either.")}</div>
       <div class="group"><h3>Character creator</h3><p class="hint" style="margin:0;color:var(--muted);font-size:13px">Make a character for each chat from questions that fit this bot's setting, like Choice of the Dragon. Your answers also set a few traits the story keeps in mind.</p><div id="cCreator" class="stack"></div></div>
+      <div class="group"><h3>Writing style</h3><p class="hint" style="margin:0;color:var(--muted);font-size:13px">How this bot narrates, enforced on every message it writes. Pick as many as you like and add your own rules. (You can change it for a single chat in ⋯ Options.)</p><div id="cWStyle" class="stack"></div></div>
       <div class="group"><h3>Choices mode</h3><label class="check"><input type="checkbox" id="cChoices" ${work.choices ? "checked" : ""}> Play by picking choices: 3-4 after every reply (you can still write your own; risky ones roll a d20)</label></div>
       ${VORE_PIC ? `<div class="group"><h3>Vore picture</h3>${field("Usual weight", `<input type="range" id="cWeight" min="0" max="100" step="5" value="${+work.weight || 0}" aria-label="Usual weight">`, "How heavy this bot is in the vore picture before eating anyone, from slim to very fat. Weight from digested prey goes on top and can burn off again.")}</div>` : ""}
       <div class="group"><h3>Status gauges</h3><p class="hint" style="margin:0;color:var(--muted);font-size:13px">Bars at the top of the chat (fullness, arousal, health…) that the AI moves as the story goes.</p><div id="cGauges" class="stack"></div></div>
@@ -5740,7 +5900,7 @@ function editChar(c, isNew, fromDraft) {
       ${isNew ? "" : `<button class="btn danger" id="cDel">Delete ${KINDS[K].label.toLowerCase()}</button>`}`;
 
     ruleTabs($("cInstr"));
-    gaugeEditor(work); rpgEditor(work); badgeEditor(work); creatorEditor(work);
+    gaugeEditor(work); rpgEditor(work); badgeEditor(work); creatorEditor(work); wstyleEditor(work);
 
     const greets = [work.firstMessage || "", ...(work.altGreetings || [])];
     let gi = 0;
@@ -5961,6 +6121,7 @@ function editChar(c, isNew, fromDraft) {
       work.cast = work.cast.filter(x => x.name.trim() || x.details.trim());
       work.gauges = (work.gauges || []).filter(g => (g.name || "").trim()).map(g => ({ ...g, name: g.name.trim() }));
       if (work.creator) work.creator = crClean(work.creator);
+      if (work.wstyle && !wStyleOn(work.wstyle)) delete work.wstyle;
       work.altGreetings = (work.altGreetings || []).map(g => g.trim()).filter(Boolean);
       if (K !== "group" && !work.customPortrait && !work.visualManual && work.visualSrc !== cardSig(work)) {
         $("cSave").disabled = true; $("cSave").textContent = K === "world" ? "Picturing the world…" : "Designing their look…";
@@ -6951,6 +7112,8 @@ $("btnMore").onclick = () => openSheet("Options", b => {
     <button class="btn" id="oMem">View memory</button>
     ${S.chat.own ? `<button class="btn" id="oOwn">Your character: ${esc(S.chat.own.name)} · edit or save as a persona</button>` : S.chat.creating ? "" : `<button class="btn" id="oPer">Playing as ${esc(uname())} · switch persona</button>`}
     <button class="btn" id="oDice">🎲 Dice rolls: ${diceOn() ? "on" : "off"}</button>
+    <button class="btn" id="oStyle">✍ Writing style: ${esc(wStyleOn(wStyleOf(c, S.chat)) ? wStyleName(wStyleOf(c, S.chat)) : "none")}</button>
+    <button class="btn" id="oOrders">📌 Standing orders${ordersOf(S.chat).length ? ` · ${ordersOf(S.chat).length}` : ""}</button>
     <button class="btn" id="oChoices">☰ Choices mode: ${choicesOn() ? "on" : "off"}</button>
     ${S.settings.gamesOn !== false ? `<button class="btn" id="oDuel">⚔ Start a dice duel (a small scuffle or contest)</button>` : ""}
     <button class="btn" id="oPacer">〰 Stroke pacer: ${pacerOn() ? "on" : "off"}</button>
@@ -6966,6 +7129,8 @@ $("btnMore").onclick = () => openSheet("Options", b => {
   $("oEdit").onclick = () => { const pp = pbPersona(char()); if (pp) editPersona(pp, false); else editChar(char(), false); };
   $("oMem").onclick = openMemory;
   if ($("oPer")) $("oPer").onclick = () => openPersonas();
+  $("oStyle").onclick = () => openWStyle();
+  $("oOrders").onclick = () => openOrders();
   $("oChoices").onclick = async () => { S.chat.choices = !choicesOn(); await saveChat(); renderChoices(); $("oChoices").textContent = `☰ Choices mode: ${choicesOn() ? "on" : "off"}`; toast(choicesOn() ? "Choices on" : "Choices off for this chat"); if (choicesOn()) { const l = S.chat.messages.filter(m => m.role !== "image").at(-1); if (l?.role === "assistant" && !l.choices?.length) { closeSheet(); fillChoices(l); } } };
   if ($("oDuel")) $("oDuel").onclick = () => openDuel(null, async () => {});
   $("oDice").onclick = async () => { S.chat.dice = !diceOn(); await saveChat(); syncPlay(); renderMsgs(true); $("oDice").textContent = `🎲 Dice rolls: ${diceOn() ? "on" : "off"}`; toast(diceOn() ? "Dice on: your actions get a d20 roll" : "Dice off for this chat"); };
@@ -6989,7 +7154,7 @@ function editMessage(i) {
 
 $("btnChats").onclick = () => openChats(S.charId);
 $("btnBack").onclick = () => { if (S.busy && !S.genAC) return; S.genAC?.abort(); leaveChat(); };
-function leaveChat() { $("ambPop").hidden = true; $("chat").hidden = true; $("home").hidden = false; S.charId = null; S.chat = null; S.writeOwn = false; drawPendingRoll(); drawRub(null); drawGames(null); renderAsBar(); renderChoices(); updateFx(null); renderPacer(); renderGauges(); renderHome(); };
+function leaveChat() { $("ambPop").hidden = true; $("chat").hidden = true; $("home").hidden = false; S.charId = null; S.chat = null; S.writeOwn = false; drawPendingRoll(); drawDirect(); drawRub(null); drawGames(null); renderAsBar(); renderChoices(); updateFx(null); renderPacer(); renderGauges(); renderHome(); };
 
 /* ---------- Installed app: back button, offline, install ---------- */
 // The phone's back button (and the browser's) closes the open window first, then leaves the chat, and only exits from Home.
