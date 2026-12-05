@@ -429,124 +429,128 @@ bn_end_safe: { w: "The locker room", in: 1, p: [
 
 /* ===================== THE OFFICE ===================== */
 o_start: { w: "Vane & Kessler, 34th floor", p: [
-  "It's 11 p.m. and you're still at the office, because the quarterly report is due and your boss is a dragon. Literally. The floor is dark except for a few desk lamps.",
-  "You're not alone. The corner office light is on: Ms. Vane, the CEO. The HR office door is open a crack. The security guard is doing his rounds, his footsteps heavy enough to rattle the cubicle walls. And somebody's rustling around in the break room.",
+  "It's 11 p.m. and you're still at the office, because the quarterly report is due and your boss is a dragon. Literally. The floor is dark except for a few desk lamps, and the air-conditioning has long since shut off, so the whole place hums with the thick stale heat of a building that's been full all day and is now very, very empty.",
+  "You're not alone. The corner office light is on: Ms. Vane, the CEO. The HR office door is open a crack, with a soft sound of keys clicking behind it. The security guard is doing his rounds, his footsteps heavy enough to rattle the cubicle walls. And somebody's rustling around in the break room, opening and closing the fridge. Every one of them is a grown adult. Every one of them is awake, and none of them has gone home.",
   "Your phone buzzes. *Ms. Vane: My office. Now.*"],
   c: [["Go to Ms. Vane's office", "ov_vane"], ["Stop by HR", "ov_fox"], ["Go see the security guard", "ov_rhino"], ["Check the break room", "ov_otter"]] },
 
-o_hub: { w: "The office floor", p: ["The printer hums in the dark. Somewhere, a door clicks. Where now?"],
+o_hub: { w: "The office floor", p: ["The printer hums in the dark. Somewhere, a door clicks, and a long low growl rolls across the floor from the direction of the security desk, the sound of a very large stomach with nothing in it. A light flickers in HR. The break room fridge opens, shuts. Where now?"],
   c: [["Ms. Vane's office", "ov_vane"], ["HR", "ov_fox"], ["The security guard", "ov_rhino"], ["The break room", "ov_otter"], ["Leave the report and go home", "o_leave"]] },
 
-o_leave: { w: "The elevator", p: ["You grab your coat and hit the elevator button. As the doors close you see four pairs of eyes in the dark office watching you go.",
+o_leave: { w: "The elevator", p: ["You grab your coat and hit the elevator button. As the doors close you see four pairs of eyes in the dark office watching you go, one gold, one amber, one dark and bright and small.",
   "The report's late. You get written up. It's the best thing that ever happened to you."],
   end: { t: "Clocked Out", pred: "none", hint: "Go home" } },
 
 /* --- Vesper --- */
 ov_vane: { w: "The corner office", p: [
-  "Ms. Vesper Vane is a dragoness in a tailored black suit, eight feet tall, horns swept back, scales the deep red of old wine. She's leaning back in her chair with her heels on the desk, tail curled lazily around the chair leg. The skirt is very short. Her thighs are very thick.",
-  "\"The report's late,\" she says, smoke curling from her nostrils. \"I'm hungry. I've been in budget meetings all day.\" She looks you up and down. \"Convince me not to have you for a late dinner.\""],
+  "Ms. Vesper Vane is a dragoness of thirty-eight in a tailored black suit, eight feet tall, horns swept back, scales the deep red of old wine. She's leaning back in her chair with her heels on the desk and her tail curled lazily around the chair leg, the tip flicking. Her skirt is very short. Her thighs are very thick, scaled and gleaming where the fabric rides up, and you can see, from the angle of the desk lamp, that she's not wearing anything under it.",
+  "\"The report's late,\" she says, smoke curling from her nostrils. \"I'm hungry. I've been in budget meetings all day.\" She looks you up and down, slowly, the way you'd look at a menu. \"Convince me not to have you for a late dinner.\""],
   c: [["Grovel", "vv_end_desk"], ["Talk back", "vv_end_tail"], ["Tell her you'll stay as late as she needs", "vv_end_safe"], ["Back to your desk", "o_hub"]] },
 
 vv_end_desk: { w: "The corner office", in: 1, p: [
-  "You get on your knees and beg. Vesper smiles. She uncrosses her legs. No panties. \"Go on, then. Beg properly.\"",
-  "You eat her out under the desk while she takes a call, her clawed hand on the back of your head, smoke curling from her nose. \"Yes. Yes, the merger. Mm. Hold on.\" She cums on your face without missing a word.",
-  "Then she hangs up, grabs you by the tie, drags you up across her desk, and swallows you. ***GLLLRRK.*** Papers scatter. Her long throat bulges around you. ***GULP. GULP.***",
-  "You land in a dragon's gut, hot as a furnace. Her belly swells out over her skirt, pushing the desk back. ***Glorrrp.*** She rubs you, satisfied, and goes back to her emails.",
-  "\"Consider this your performance review,\" she purrs, and belches a puff of black smoke. ***HRRRRROOOAP.***"],
-  s: ["squelch", "cum", "gulp", "gulp", "belch"], end: { t: "Performance Review", pred: "vesper", hint: "Grovel" } },
+  "You get on your knees and beg. Vesper smiles, a slow display of far too many teeth, and uncrosses her legs. No panties. Her pussy is right there, dark red and glistening, ridged with scale at the edges, radiating heat like an oven. \"Go on, then. Beg properly.\"",
+  "You eat her out under the desk while she takes a call, her clawed hand on the back of your head, smoke curling from her nose. You lick up through slick folds, into a heat so intense it almost hurts, and her hips shift to guide you to her clit. \"Yes. Yes, the merger. Mm. Hold on.\" Her thigh clamps your ear. You hear her laugh at something on the phone, easy and professional, while her other hand fists in your hair and grinds you harder into her, and she cums on your face without missing a word, a hot gush that soaks your chin, her whole body clenching around your head and then smoothing out, perfectly composed.",
+  "Then she hangs up, grabs you by the tie, drags you up across her desk, and swallows you. ***GLLLRRK.*** Papers scatter. Her jaws close over your head and shoulders, hot as a furnace, and her long throat bulges around you, rippling, ***GULP. GULP.***, drawing you down inch by inch through muscle that squeezes you like a fist, the scales of her neck sliding against your skull, her tongue pressing you into the dark.",
+  "You land in a dragon's gut, hot as a furnace. Her belly swells out over her skirt, pushing the desk back. ***Glorrrp.*** She rubs you through her stomach with one hand, satisfied, and goes back to her emails, typing with the other. The heat boils in the walls around you, and the acid pours in, thick and scalding and smelling of smoke, and every nerve in your skin screams until it doesn't.",
+  "\"Consider this your performance review,\" she purrs, and belches a puff of black smoke. ***HRRRRROOOAP.***",
+  "By the next evening her suit doesn't fit across the hips, and the skirt has split up the side. She passes what's left of you in the executive bathroom, a whole person's worth of dragon shit, thick and steaming, coiled in the bowl, ***FFFRRRT... PLOP***, and leaves the door open to air it out."],
+  s: ["squelch", "cum", "gulp", "gulp", "belch", "plop"], end: { t: "Performance Review", pred: "vesper", hint: "Grovel" } },
 
 vv_end_tail: { w: "The corner office", in: 1, p: [
   "\"Maybe if you didn't dump everything on me at five p.m.\" The room goes silent. Vesper's eyes narrow to slits. Her tail uncurls from the chair.",
-  "It whips around your waist and lifts you off your feet. The tip of it, broad and spade-shaped, opens like a mouth. ***SHLLRRK.*** It swallows your head.",
-  "Her tail swallows you whole, a bulge working its way down its long, thick length while she watches, sipping her coffee. ***Glrrk... glrrk... glrrk...*** You go all the way down to the base, into a swelling at the root of her tail, hot and tight and clenching.",
-  "She sits back down, her tail curled around her chair with a huge lump in it, and finishes the quarterly report herself. ***Grrrnch.***",
+  "It whips around your waist and lifts you off your feet. The tip of it, broad and spade-shaped, opens like a mouth. ***SHLLRRK.*** It swallows your head, a hot, ridged, slippery tunnel closing around your face, and you scream into the muscle.",
+  "Her tail swallows you whole, a bulge working its way down its long, thick length while she watches, sipping her coffee. ***Glrrk... glrrk... glrrk...*** Your shoulders squeeze through. Your hips. Every inch of that long tail ripples around you, pulling you along it in slow pulses toward the root, until you reach a swelling at the base, hot and tight and clenching, and the muscle closes behind you.",
+  "She sits back down, her tail curled around her chair with a huge lump in it, and finishes the quarterly report herself. ***Grrrnch.*** The walls squeeze you in time with her typing. She puts her heels up on the desk and glances at the bulge in her tail every so often, with mild interest, as if it were a piece of mail.",
   "In the morning, the executive bathroom gets a whole person's worth of dragon shit, a colossal, steaming, groaning pile, ***FFFRRRT... PLOP... PLOP***, and HR gets a memo about attitude."],
   s: ["struggle", "squelch", "gulp", "crack", "plop"], end: { t: "Insubordination", pred: "vesper", hint: "Talk back" } },
 
 vv_end_safe: { w: "The corner office", in: 1, p: [
   "\"I'll stay as late as you need.\" Vesper studies you. Then she takes her heels off the desk. \"...Sit.\"",
-  "You finish the report together. Somewhere around 2 a.m. she's laughing at your jokes. Around 3 she's kissing you, slow and hot, against the window, the whole city lit up behind you. She fucks you on the conference table, wings half spread, purring like a furnace.",
+  "You finish the report together. Somewhere around 2 a.m. she's laughing at your jokes. Around 3 she's kissing you, slow and hot, against the window, the whole city lit up behind you, her long tongue sliding into your mouth, tasting of coffee and smoke. She peels your shirt off. You help her out of the jacket, and the blouse, until her breasts are free, heavy and scaled around the edges, dark nipples hard under your thumbs. She sits you on the conference table and kneels, and takes your cock into her mouth, hot as a coal, her throat opening easily around it, her tongue winding under you. She sucks you until you're gasping, then stands, wings half spread, and straddles your lap.",
+  "She fucks you on the conference table, wings half spread, purring like a furnace, her pussy a slick ridged heat around your cock, rocking in slow deep strokes, ***plap... plap...***, one clawed hand cupping your cheek, the other braced on the table. She watches your face the whole time. When she cums, her tail wraps around your waist and squeezes, her purr dropping to a long deep shudder, and you follow, pulsing into her, her forehead pressed to yours.",
   "\"I don't want you to go home,\" she says after, quietly. \"Stay in me tonight.\" She swallows you gently, ***Glk... GULP***, and stretches out on her office couch with her claws over her belly and you curled up warm inside. ***Grrrrlbl.***",
   "At dawn she coughs you up onto the couch and buttons her suit. \"You're getting promoted,\" she says. \"To my assistant. Personal.\" She means very personal."],
   s: ["kiss", "plap", "gulp", "gurgle"], end: { t: "Corner Office", pred: "vesper", hint: "Offer to stay late", safe: 1 } },
 
 /* --- Tamsin --- */
 ov_fox: { w: "HR", p: [
-  "Tamsin from HR is a vixen in a pencil skirt and glasses, red fur, a fluffy tail, and a smile that's all business. She waves you in and closes the door.",
+  "Tamsin from HR is a vixen of thirty-two in a pencil skirt and glasses, red fur, a fluffy tail, and a smile that's all business. She waves you in and closes the door, and the lock clicks quietly.",
   "\"I've been reviewing your browser history,\" she says sweetly, turning her monitor around. It's... a lot of vore. \"I'd hate for that to get out.\" Her skirt is tented. A lot. \"Unless we can come to an arrangement.\""],
   c: [["Agree to the arrangement", "tm_end_cock"], ["Threaten to report her", "tm_end_forced"], ["Admit you're into it, and ask if she is too", "tm_end_safe"], ["Back to your desk", "o_hub"]] },
 
 tm_end_cock: { w: "HR", in: 1, p: [
-  "\"Good.\" She hikes up her skirt. Her cock springs free, pink and knotted and dripping, a heavy pair of balls under it. \"Kneel.\"",
-  "You suck her cock under her desk while she files paperwork. Then she presses the tip against your forehead and it opens. ***SHLLRRK.*** Your head goes in. \"You did want this, didn't you? Says so in your browser history.\"",
-  "She strokes you down her shaft, inch by inch, purring. ***Glrrk... glrrk...*** You drop into her balls with a fat, wet ***SHLORP*** and they swell, huge and round, under her desk.",
-  "She crosses her legs over them and gets back to work. ***Shlosh.*** By morning you're a stain on HR's office carpet and a very large note in your file: RESIGNED."],
+  "\"Good.\" She hikes up her skirt. Her cock springs free, pink and knotted and dripping, a heavy pair of balls under it, and the smell of her fills the little office, warm and musky and faintly sweet. \"Kneel.\"",
+  "You kneel. You suck her cock under her desk while she files paperwork, her free hand resting on your head, her tail swishing against your shoulder. She's thick and hot on your tongue, her knot swelling against your lips when you take her deep, and she lets out a delicate little sigh without looking up from her screen. \"Mm. Mm-hm. Yes, that's the third quarter.\" You hear her typing. She pushes your head down with one finger, and you gag, and she tuts. \"Don't be sloppy.\" She cums down your throat, a thick flood, and you swallow, and she does not break her stride.",
+  "Then she presses the tip against your forehead and it opens. ***SHLLRRK.*** Your head goes in. \"You did want this, didn't you? Says so in your browser history.\"",
+  "She strokes you down her shaft, inch by inch, purring. ***Glrrk... glrrk...*** The slit stretches over your shoulders, a tight, wet, throbbing tube that drags you down by degrees, her fingers wrapped around the outside, squeezing you along. You drop into her balls with a fat, wet ***SHLORP*** and they swell, huge and round, under her desk.",
+  "She crosses her legs over them and gets back to work. ***Shlosh.*** Every time she shifts in her chair you roll against the walls, hot and creamy and thick. By morning you're a stain on HR's office carpet and a very large note in your file: RESIGNED."],
   s: ["gag", "squelch", "slosh", "cum"], end: { t: "Arrangement", pred: "tamsin", hint: "Take her deal" } },
 
 tm_end_forced: { w: "HR", in: 1, p: [
-  "\"I'll report you!\" Tamsin laughs. \"To who? I'm HR.\" She's out of her chair, slamming you face-down over her desk, pinning your arms, yanking your pants down.",
-  "Her knotted cock rams into you, ***PLAP***, and she fucks you hard and fast, her tail swishing, her glasses fogging up. She knots you and cums so much it leaks down your thighs. ***Shlorp.***",
+  "\"I'll report you!\" Tamsin laughs. \"To who? I'm HR.\" She's out of her chair, slamming you face-down over her desk, pinning your arms behind you, yanking your pants down, the whole desk jolting under you, her keyboard clattering to the floor.",
+  "Her knotted cock rams into you, ***PLAP***, and she fucks you hard and fast, her tail swishing, her glasses fogging up, one hand twisting your arm up your back. \"Say it. Say you want the arrangement.\" You don't. She fucks you harder. She knots you and cums so much it leaks down your thighs, hot and thick and endless. ***Shlorp.***",
   "Then she pulls out, flips you, and swallows you whole, ***GLLRK. GULP***, and sits back down with a fat, squirming belly under her blouse, adjusting her glasses. ***Grrrnch.***",
   "In the morning she shits you out in the women's room, a whole grown person's worth, a huge, steaming pile overflowing the stall. ***FFFRRRT... PLOP.*** She fills out the incident report herself. Cause of absence: none given."],
   s: ["plap", "plap", "cum", "gulp", "crack", "plop"], end: { t: "Filed Away", pred: "tamsin", hint: "Threaten her" } },
 
 tm_end_safe: { w: "HR", in: 1, p: [
   "\"...Yeah. I'm into it. Are you?\" Tamsin's ears go flat. Her face goes pink under the fur. She turns the monitor back around. \"...I might have been looking at it because I was. Into it.\"",
-  "You end up making out on her desk, then fucking, her knot locking you together, both of you laughing at how unprofessional it is. Then she looks at you with those glasses all fogged up. \"Can I? Just to try?\"",
+  "You end up making out on her desk, her glasses knocked askew, her tongue in your mouth, your hands in her fur. You unbutton her blouse and kiss down her chest. She wriggles out of her skirt, and her cock stands up between you, flushed and eager and knotted, and you wrap your hand around it, stroking, until she's gasping against your neck. She takes you in her paw too. You rub each other off on her desk, panting and laughing, and when she's close she turns you around and eases in, slowly, her knot kissing your rim. ***plap... plap...*** \"Okay? Is this okay?\" It is. She fucks you gently, and her knot locks you together, both of you laughing at how unprofessional it is, until you both cum. Then she looks at you with those glasses all fogged up. \"Can I? Just to try?\"",
   "She takes you into her cock, so slowly, ***Shlrrrk... glrrk... glrrk...***, and holds her balls in both hands the whole night, rubbing you. Nothing hurts. It's warm and wet and she's whispering to you.",
   "At dawn she spills you out onto her office floor in a hot flood, alive and sticky, and helps you up, and kisses you. \"Don't tell HR,\" she says, and then laughs. \"Oh, wait.\""],
   s: ["kiss", "plap", "squelch", "slosh", "cum"], end: { t: "Off the Record", pred: "tamsin", hint: "Be honest with her", safe: 1 } },
 
 /* --- Rocco --- */
 ov_rhino: { w: "The security desk", p: [
-  "Rocco the security guard is a grizzly bear. A big, brown, shaggy slab of a bear in a uniform shirt that's lost half its buttons, a radio on his belt and a huge gut pushing over it. He's got his feet up watching the cameras.",
+  "Rocco the security guard is a grizzly bear of forty-five. A big, brown, shaggy slab of a bear in a uniform shirt that's lost half its buttons, a radio on his belt and a huge gut pushing over it. He's got his feet up watching the cameras.",
   "\"Shouldn't be here this late,\" he rumbles. \"After hours. Gotta search you.\" He cracks his knuckles."],
   c: [["Let him search you", "rr_end_search"], ["Run for the elevator", "rr_end_chase"], ["Bring him a coffee and keep him company", "rr_end_safe"], ["Back to your desk", "o_hub"]] },
 
 rr_end_search: { w: "The security desk", in: 1, p: [
-  "He pats you down. Slowly. Thoroughly. Very thoroughly. His hands cup your ass. Your crotch. \"Gonna have to do a cavity search.\"",
-  "He bends you over the security desk and his fingers are in you, then his cock, thick and heavy, his claws digging into the desk, ***PLAP***, and he fucks you while the cameras watch, grunting, his gut slapping against your back. ***PLAP. PLAP.***",
+  "He pats you down. Slowly. Thoroughly. Very thoroughly. His hands cup your ass. Your crotch. They linger there, squeezing, big warm paws that nearly cover you. \"Gonna have to do a cavity search.\"",
+  "He bends you over the security desk, and his thick fingers work into you, slick with something from a drawer, stretching you, one finger, two, while you grip the edge of the desk and moan. Then his cock, thick and heavy, his claws digging into the desk beside your hands, ***PLAP***, and he fucks you while the cameras watch, grunting, his gut slapping against your back. ***PLAP. PLAP.*** He holds the radio in one paw, mutters \"all clear\" into it between thrusts, and goes back to pounding you.",
   "\"Suspicious,\" he decides when he's done, and opens his mouth. ***GLLRRK. GULP.*** He swallows you on the spot and sits back down, his gut now huge and round and squirming, belt buckle straining. ***Glorrrp.***",
   "He watches the cameras all night with his hand on his belly. ***Grrrnch.*** In the morning, the men's room on the lobby floor is closed for repairs. The pile is bigger than the stall."],
   s: ["plap", "plap", "gulp", "crack", "plop"], end: { t: "Cavity Search", pred: "rocco", hint: "Let him search you" } },
 
 rr_end_chase: { w: "The elevator", in: 1, p: [
   "You run. Rocco doesn't. He just watches you on the cameras, and when you reach the elevator, he's already standing in it. \"Took the stairs,\" he says, not even out of breath.",
-  "He grabs you and pins you to the elevator wall, and fucks you as it rides down, all thirty-four floors, ***PLAP PLAP PLAP***, so hard the elevator shakes. Floor 1. Ding.",
+  "He grabs you and pins you to the elevator wall, and fucks you as it rides down, all thirty-four floors, ***PLAP PLAP PLAP***, his huge paws gripping your hips, your face mashed against the cold steel, so hard the elevator shakes. Floor 1. Ding.",
   "Then he backs his huge furry ass up against you, and his hole opens like a door. ***SHLLORRRP.*** He pushes back and you go in, face-first, shoulders, hips. ***Shlorp. Shlorp.*** The doors close on your feet.",
   "He rides the elevator back up with a big lump in his gut. ***Glorrbl.*** In the morning he squats on the lobby toilet and pushes you out, a whole grown person's worth, filling the stall. ***FFFRRRT... PLOP... PLOP.*** \"Shouldn't run,\" he says to nobody."],
   s: ["struggle", "plap", "plap", "squelch", "gurgle", "plop"], end: { t: "Going Down", pred: "rocco", hint: "Run" } },
 
 rr_end_safe: { w: "The security desk", in: 1, p: [
   "You bring him a coffee and sit with him. Rocco blinks. Nobody ever sits with him. He shows you the cameras, and the weird stuff people do in the office at night, and you laugh until you cry.",
-  "Around 3 a.m. he kisses you, clumsy and gentle. You fuck in the security room, slow, his big arms around you, and afterwards he says, embarrassed, \"Nights get lonely. Could I... keep you? Just till my shift's over?\"",
+  "Around 3 a.m. he kisses you, clumsy and gentle, his big paw cradling your jaw. You open his shirt and bury your face in the thick fur of his chest, and he hums. You undo his belt. His cock is heavy and hot and he flinches when you touch it, as if no one ever has. You stroke him, and he groans your name. Then you're on the floor of the security room on a pile of spare uniform jackets, his big arms around you, his weight held off you, and he fucks you slow, sliding in an inch at a time, murmuring that it's okay, that he'll be careful. ***plap... plap...*** When you cum, he kisses your forehead. When he cums, he shakes all over.",
+  "Afterwards he says, embarrassed, \"Nights get lonely. Could I... keep you? Just till my shift's over?\"",
   "He swallows you so gently, ***Glk... GULP***, and leans back in his chair with both hands on his round gut, watching the cameras and talking to you all night about everything. ***Grrrlbl.***",
   "At six his shift ends and he burps you up in the locker room. ***HRRRP.*** He gets you a coffee. You come back every night after that."],
   s: ["kiss", "plap", "gulp", "gurgle", "belch"], end: { t: "Night Shift", pred: "rocco", hint: "Keep him company", safe: 1 } },
 
 /* --- Pip --- */
 ov_otter: { w: "The break room", p: [
-  "Pip is an otter intern. Small, sleek, brown, in an oversized blazer, eating somebody else's yogurt out of the fridge. She's been here three weeks and she's already gunning for your job. Everybody knows it.",
+  "Pip is an otter intern of twenty-four. Small, sleek, brown, in an oversized blazer, eating somebody else's yogurt out of the fridge. She's been here three weeks and she's already gunning for your job. Everybody knows it.",
   "\"Oh! Hey!\" she says, way too brightly. \"Working late? Me too. Hey, so I heard there's a promotion opening. Yours, actually. If you were to, like... disappear.\" She licks the yogurt spoon, slowly."],
   c: [["Laugh at her", "pp_end_job"], ["Share your snacks with her", "pp_end_fridge"], ["Offer to mentor her", "pp_end_safe"], ["Back to your desk", "o_hub"]] },
 
 pp_end_job: { w: "The break room", in: 1, p: [
   "\"You? Take MY job? You're an intern.\" Pip smiles. She puts down the yogurt. Then she leaps at your face.",
-  "She's tiny. She's slippery. She's an otter. Her jaws open, wider than her whole head, ***GLLK***, and she wraps her arms around your neck and swallows you down, wriggling her whole body over you like a sock. ***Glrk. Glrk. GULP.***",
+  "She's tiny. She's slippery. She's an otter. Her jaws open, wider than her whole head, ***GLLK***, and she wraps her arms around your neck and swallows you down, wriggling her whole body over you like a sock. ***Glrk. Glrk. GULP.*** Her little throat bulges around your head and shoulders, her paws shoving at your chest and hips, and she doesn't stop, doesn't even slow down, swallowing you in rhythmic squeaking gulps until your feet vanish past her teeth.",
   "A three-foot otter intern sits on the break room floor with a belly bigger than she is, patting it. ***Grrrrooorgl.*** \"Guess I'm getting promoted!\"",
-  "In the morning she shits you out in the break room bathroom, a whole grown person's worth, the toilet overflowing, the pile reaching the sink. ***FFFRRRT... PLOP... PLOP... PLOP.*** She moves into your cubicle that afternoon, a lot thicker than she was. She keeps your mug."],
+  "Inside her it's hot and tight and wet and the acid comes quickly, a sharp sour burn that eats through your shirt and your skin while she hums to herself, nibbling the end of a pretzel. In the morning she shits you out in the break room bathroom, a whole grown person's worth, the toilet overflowing, the pile reaching the sink. ***FFFRRRT... PLOP... PLOP... PLOP.*** She moves into your cubicle that afternoon, a lot thicker than she was. She keeps your mug."],
   s: ["gulp", "gulp", "gurgle", "fart", "plop"], end: { t: "Promoted", pred: "pip", hint: "Laugh at the intern" } },
 
 pp_end_fridge: { w: "The break room", in: 1, p: [
   "You open the fridge to offer her a sandwich. She shoves you in. The fridge door slams. When it opens again a minute later, you're shivering and she's laughing and her mouth is open around your head. ***GLLK.***",
   "\"Thanks for sharing,\" she says, muffled, and swallows. ***GLRK. GULP.*** You go down her tiny body in jerks, her blazer splitting at the seams as her gut swells huge.",
-  "She sits on the break room counter digesting you with her feet swinging, eating everybody else's lunch out of the fridge too. ***Grrrnch.***",
+  "She sits on the break room counter digesting you with her feet swinging, eating everybody else's lunch out of the fridge too. ***Grrrnch.*** Her belly gets rounder and rounder, and the acid works through you, thick and sour, while she licks a container of someone's pudding clean.",
   "In the morning there's a sign on the break room bathroom: OUT OF ORDER. Under it, in Pip's handwriting: *sorry!!*"],
   s: ["struggle", "gulp", "gulp", "crack", "plop"], end: { t: "Lunch Thief", pred: "pip", hint: "Share your snacks" } },
 
 pp_end_safe: { w: "The break room", in: 1, p: [
   "\"Want some help? I could show you the ropes.\" Pip blinks. Nobody's offered her anything since she got here. Her whiskers twitch. \"...Really?\"",
-  "You end up working until 4 a.m. together. She's smart. Too smart. She falls asleep on your shoulder. When she wakes up she kisses you, then panics, then kisses you again, and you fuck on the break room couch, quick and giggly and messy.",
+  "You end up working until 4 a.m. together. She's smart. Too smart. She falls asleep on your shoulder. When she wakes up she kisses you, then panics, then kisses you again, her tiny paws on your cheeks, her breath sweet with yogurt. You lift her onto the break room counter. She tugs at your belt with fumbling little paws, giggling, and you slide her blazer off her shoulders and kiss her collarbone. She spreads her legs for you on the counter, and you go down on her until she squeaks, grabbing the edge of the sink. Then she pulls you up and guides you inside her, small and hot and tight around you, and you fuck on the break room couch, quick and giggly and messy, her legs wrapped around your waist, her paws in your hair.",
   "\"Can I eat you?\" she asks after. \"Like, not to take your job. Just because you're nice.\" You say yes. She's so careful, wriggling you down slow and wiggly, ***glk... glk... GULP***, and curls up on the couch with you, hugging her round tummy. ***Grrrlbl.***",
   "At dawn she burps you up, ***Hrrrp***, and gives you the rest of her yogurt. She gets promoted. So do you. She makes sure of it."],
   s: ["kiss", "plap", "gulp", "gurgle", "belch"], end: { t: "Mentor", pred: "pip", hint: "Offer to mentor her", safe: 1 } },
